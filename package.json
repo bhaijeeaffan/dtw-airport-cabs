@@ -11,6 +11,7 @@
     "start": "node src/app.js",
     "dev": "node --watch src/app.js",
     "build": "npm run build:css && npm run build:js",
+    "build:pages": "npm run build && node scripts/export-static-preview.js",
     "build:css": "sass --style=compressed src/public/scss/main.scss src/public/css/main.css",
     "build:js": "terser src/public/js/site.js --compress --mangle --output src/public/js/site.min.js",
     "import:wordpress": "node scripts/import-wordpress.js",

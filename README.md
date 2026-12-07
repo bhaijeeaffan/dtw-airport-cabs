@@ -90,6 +90,10 @@ Review the imported content and image mappings before DNS cutover. The importer 
 
 ## Deployment
 
+### GitHub Pages static preview
+
+Pushing to `main` runs `.github/workflows/pages.yml`, which renders the public pages in read-only preview mode, prefixes site paths for the project URL, and deploys the result to GitHub Pages. The preview URL is `https://bhaijeeaffan.github.io/dtw-airport-cabs/`. Booking and contact submissions are disabled because GitHub Pages serves static files and does not run the Express server.
+
 ### Public read-only preview on Render
 
 This repository includes a `render.yaml` Blueprint for a public preview. After pushing the repository to GitHub, create a Blueprint in Render and select this repository. Render builds the assets and starts the app in `PREVIEW_MODE`, without MongoDB or payment/email credentials. Booking submissions and admin changes remain disabled in this mode. Render will provide a public `onrender.com` URL when the deploy is live.
