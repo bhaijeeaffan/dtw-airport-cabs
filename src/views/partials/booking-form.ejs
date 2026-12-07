@@ -1,0 +1,172 @@
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <form class="booking-wizard" id="booking-form" data-stripe-key="<%= stripePublishableKey %>" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="vehicleType" id="vehicle-type-input" value="">
+      <input type="hidden" name="rideMode" id="ride-mode-input" value="Distance">
+
+      <div class="booking-heading"><h2>Book Your Ride</h2></div>
+
+      <!-- STEP 1: Ride Details -->
+      <div class="form-step is-active" data-step="1">
+        <div class="wizard-tabs" role="group" aria-label="Ride pricing mode">
+          <button type="button" class="wizard-tab is-active" data-ride-mode="Distance" aria-pressed="true">Distance</button>
+          <button type="button" class="wizard-tab" data-ride-mode="Hourly" aria-pressed="false">Hourly</button>
+          <button type="button" class="wizard-tab" data-ride-mode="Flat Rate" aria-pressed="false">Flat Rate</button>
+        </div>
+
+        <div class="step-one-grid">
+          <div class="ride-card">
+            <div class="ride-card-title">Ride details</div>
+            <div class="field-stack">
+              <label class="field-box"><span>Pickup Location *</span><input name="pickup" data-address autocomplete="street-address" placeholder="Detroit Metro Airport (DTW) or address" required minlength="3"></label>
+              <label class="field-box"><span>Drop-off Location *</span><input name="dropoff" data-address placeholder="Destination address or hotel" required minlength="3"></label>
+              <div class="field-row-2">
+                <label class="field-box"><span>Pickup Date *</span><input type="date" name="pickupDate" data-future-date required></label>
+                <label class="field-box"><span>Pickup Time *</span><input type="time" name="pickupTime" required></label>
+              </div>
+              <div class="field-row-2">
+                <label class="field-box"><span>Transfer Type</span><select name="tripType" id="trip-type"><option>One Way</option><option>Round Trip</option></select></label>
+                <div class="field-row-2">
+                  <div class="field-box">
+                    <span>Passengers</span>
+                    <div class="number-control" data-number-control>
+                      <button type="button" data-number-step="-1" aria-label="Decrease passengers">−</button>
+                      <input type="number" id="passengers" name="passengers" min="1" max="20" step="1" value="1" aria-label="Passengers" required>
+                      <button type="button" data-number-step="1" aria-label="Increase passengers">+</button>
+                    </div>
+                  </div>
+                  <div class="field-box">
+                    <span>Bags</span>
+                    <div class="number-control" data-number-control>
+                      <button type="button" data-number-step="-1" aria-label="Decrease bags">−</button>
+                      <input type="number" id="bags" name="bags" min="0" max="30" step="1" value="1" aria-label="Bags" required>
+                      <button type="button" data-number-step="1" aria-label="Increase bags">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <label class="field-box hourly-duration" id="hourly-duration-field" hidden>
+              <span>Hours booked *</span>
+              <input type="number" id="duration-hours" name="durationHours" min="1" max="24" step="1" inputmode="numeric" placeholder="Choose 1–24 hours" disabled>
+            </label>
+            <div class="return-fields field-stack" id="return-fields" hidden>
+              <label class="field-box"><span>Return Pickup *</span><input name="returnPickup" data-address placeholder="Return pickup address"></label>
+              <label class="field-box"><span>Return Drop-off *</span><input name="returnDropoff" data-address placeholder="Return drop-off address"></label>
+              <div class="field-row-2">
+                <label class="field-box"><span>Return Date *</span><input type="date" name="returnDate" data-future-date></label>
+                <label class="field-box"><span>Return Time *</span><input type="time" name="returnTime"></label>
+              </div>
+            </div>
+            <p class="form-hint">Enter pickup times in Detroit local time.</p>
+          </div>
+
+          <div class="mobile-continue-slot" id="mobile-continue-slot" hidden></div>
+
+          <div class="map-preview-card">
+            <div class="map-preview-frame">
+              <iframe title="Detroit Metro Airport service map" loading="lazy" src="https://www.google.com/maps?q=Detroit%20Metropolitan%20Wayne%20County%20Airport&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-metrics">
+              <div class="map-metric"><span aria-hidden="true">⌖</span><div><small>Service Hub</small><strong>DTW · Metro Detroit</strong></div></div>
+              <div class="map-metric"><span aria-hidden="true">◷</span><div><small>Dispatch</small><strong>24/7 Confirmed Pickup</strong></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Choose a Vehicle -->
+      <div class="form-step" data-step="2">
+        <div class="vehicle-select-list">
+          <% const bookableOptions = [
+            { type: 'Sedan', title: 'Executive Sedan (Lincoln Continental / Cadillac XTS)', passengers: 4, bags: 3, image: '/images/fleet-cadillac.webp', note: 'Private airport & corporate travel' },
+            { type: 'Luxury SUV', title: 'Luxury SUV (GMC Yukon XL / Ford Expedition Max)', passengers: 7, bags: 6, image: '/images/fleet-yukon.webp', note: 'Spacious cabin for families & luggage' },
+            { type: 'Minivan', title: 'Mercedes-Benz Sprinter / Group Van', passengers: 14, bags: 14, image: '/images/fleet-sprinter-exec.webp', note: 'Executive group transfers & shuttle service' }
+          ]; %>
+          <% bookableOptions.forEach((opt, idx) => { %>
+            <div class="vehicle-select-row <%= idx === 0 ? 'is-selected' : '' %>" data-select-vehicle="<%= opt.type %>">
+              <div class="vehicle-select-thumb"><img src="<%= opt.image %>" alt="<%= opt.title %>" loading="lazy"></div>
+              <div class="vehicle-select-meta">
+                <h3><%= opt.title %></h3>
+                <div class="vehicle-select-specs">
+                  <span>♙ <%= opt.passengers %> Passengers</span>
+                  <span>▱ <%= opt.bags %> Suitcases</span>
+                </div>
+                <p style="margin:6px 0 0;font-size:.82rem"><%= opt.note %></p>
+              </div>
+              <div class="vehicle-select-cta">
+                <span class="vehicle-select-tag">Quote / Rate</span>
+                <button type="button" class="vehicle-select-btn" data-pick-vehicle="<%= opt.type %>"><%= idx === 0 ? 'Selected' : 'Select' %></button>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- STEP 3: Contact Details -->
+      <div class="form-step" data-step="3">
+        <div class="step-three-grid">
+          <aside class="summary-box">
+            <h3>Summary</h3>
+            <div class="route-timeline">
+              <div class="route-stop"><small>Pickup Location</small><strong id="summary-pickup">—</strong></div>
+              <div class="route-stop"><small>Drop-off Location</small><strong id="summary-dropoff">—</strong></div>
+            </div>
+            <div class="summary-meta">
+              <div><small>Pickup Date, Time</small><strong id="summary-datetime">—</strong></div>
+              <div><small>Transfer Type</small><strong id="summary-triptype">—</strong></div>
+              <div><small>Selected Vehicle</small><strong id="summary-vehicle">—</strong></div>
+              <div><small>Passengers / Bags</small><strong id="summary-pax">—</strong></div>
+            </div>
+          </aside>
+
+          <div class="ride-card">
+            <div class="ride-card-title">Contact details</div>
+            <div class="field-stack">
+              <label class="field-box"><span>Full Name *</span><input autocomplete="name" name="name" placeholder="Your full name" required minlength="2" maxlength="100"></label>
+              <div class="field-row-2">
+                <label class="field-box"><span>E-mail Address *</span><input autocomplete="email" type="email" name="email" placeholder="you@example.com" required></label>
+                <label class="field-box"><span>Phone Number *</span><input autocomplete="tel" type="tel" name="phone" placeholder="+1 (313) 555-0199" required minlength="7"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Booking Summary & Payment -->
+      <div class="form-step" data-step="4">
+        <div class="step-four-grid">
+          <div class="summary-box">
+            <h3>Contact &amp; Trip</h3>
+            <div class="summary-meta" style="border-top:0;padding-top:0">
+              <div><small>Passenger</small><strong id="final-contact">—</strong></div>
+              <div><small>Trip Summary</small><strong id="trip-summary">—</strong></div>
+            </div>
+          </div>
+          <div class="summary-box">
+            <h3>Ride Details</h3>
+            <div class="route-timeline">
+              <div class="route-stop"><small>Pickup</small><strong id="final-pickup">—</strong></div>
+              <div class="route-stop"><small>Drop-off</small><strong id="final-dropoff">—</strong></div>
+            </div>
+          </div>
+          <div class="ride-card">
+            <div class="ride-card-title">Payment &amp; Confirmation</div>
+            <p class="payment-note" id="payment-note">If your destination has a confirmed rate, payment details are entered securely through Stripe.</p>
+            <div id="payment-element" class="payment-element"></div>
+            <div id="quote-message" class="quote-message" hidden></div>
+            <div id="payment-error" class="form-error" role="alert"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="booking-error" class="form-error" role="alert"></div>
+      <div class="form-actions">
+        <button type="button" class="button button-quiet" id="booking-back" hidden>‹ Back</button>
+        <button type="button" class="button" id="booking-continue">Choose a Vehicle ›</button>
+        <button type="submit" class="button" id="booking-pay" hidden>Confirm Booking ›</button>
+      </div>
+    </form>
+  </div>
+</section>

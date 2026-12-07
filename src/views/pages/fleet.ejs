@@ -1,0 +1,58 @@
+<%- include('../partials/head', { page, currentPath }) %><body id="top"><%- include('../partials/header') %>
+<main>
+  <section class="page-hero">
+    <img class="page-hero-bg" src="<%= fleet[3].image %>" alt="" aria-hidden="true">
+    <div class="container">
+      <h1>Our Fleet</h1>
+      <div class="page-breadcrumb"><a href="/">Home</a> &nbsp;·&nbsp; Our Fleet</div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="fleet-filter-bar" role="group" aria-label="Filter fleet">
+      <div class="fleet-filter-group">
+        <label for="filter-category">Vehicle Type</label>
+        <select id="filter-category" data-fleet-select="category">
+          <option value="all">Any Type</option>
+          <option value="Sedan">Executive Sedan</option>
+          <option value="Luxury SUV">Luxury SUV</option>
+          <option value="Sprinter Van">Sprinter &amp; Passenger Van</option>
+          <option value="Stretch Limo">Stretch Limousine</option>
+          <option value="Shuttle Bus">Shuttle Mini-Bus</option>
+          <option value="Motor Coach">Luxury Motor Coach</option>
+        </select>
+      </div>
+      <div class="fleet-filter-group">
+        <label for="filter-capacity">Passenger Capacity</label>
+        <select id="filter-capacity" data-fleet-select="capacity">
+          <option value="all">Any Capacity</option>
+          <option value="4">4+ Passengers</option>
+          <option value="7">7+ Passengers</option>
+          <option value="12">12+ Passengers</option>
+          <option value="24">24+ Passengers</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <div class="vehicle-grid vehicle-grid-3">
+        <% fleet.forEach((vehicle, index) => { %>
+          <article class="vehicle-card" data-vehicle-category="<%= vehicle.category %>" data-vehicle-passengers="<%= vehicle.passengers %>" data-reveal style="--reveal-delay:<%= (index % 3) * 70 %>ms">
+            <a class="vehicle-image <%= vehicle.studio ? 'is-studio' : '' %>" href="/detroit-airport-luxury-cars/<%= vehicle.slug %>/">
+              <img src="<%= vehicle.image %>" srcset="<%= vehicle.srcset || '' %>" sizes="(max-width: 760px) 100vw, 33vw" alt="<%= vehicle.alt || vehicle.name %>" loading="lazy">
+              <div class="vehicle-overlay">
+                <span class="vehicle-tag"><%= vehicle.category %></span>
+                <h2><%= vehicle.name %></h2>
+              </div>
+            </a>
+            <div class="vehicle-card-footer">
+              <div class="vehicle-capacity"><span>♙ <%= vehicle.passengers %></span><span>▱ <%= vehicle.bags %></span></div>
+              <a class="text-link" href="/detroit-airport-luxury-cars/<%= vehicle.slug %>/">View details ›</a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <%- include('../partials/cta') %>
+</main><%- include('../partials/footer') %><%- include('../partials/schema') %></body></html>

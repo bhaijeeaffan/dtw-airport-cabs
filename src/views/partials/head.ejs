@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page.title %></title>
+  <meta name="description" content="<%= page.description %>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= page.title %>">
+  <meta property="og:description" content="<%= page.description %>">
+  <meta property="og:url" content="<%= (process.env.BASE_URL || '') + (currentPath || '') %>">
+  <meta property="og:image" content="<%= (process.env.BASE_URL || 'https://dtwairportcabs.com') + '/images/hero-detroit-cars-1-1600.webp' %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17191c">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="canonical" href="<%= (process.env.BASE_URL || '') + (currentPath || '') %>">
+  <link rel="stylesheet" href="/css/main.css">
+  <script defer src="/js/site.min.js"></script>
+  <script defer src="https://js.stripe.com/v3/"></script>
+  <% if (typeof mapsKey !== 'undefined' && mapsKey) { %>
+    <script defer src="https://maps.googleapis.com/maps/api/js?key=<%= encodeURIComponent(mapsKey) %>&libraries=places&callback=initializePlaces"></script>
+  <% } %>
+</head>

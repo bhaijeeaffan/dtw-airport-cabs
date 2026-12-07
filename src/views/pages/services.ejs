@@ -1,0 +1,41 @@
+<%- include('../partials/head', { page, currentPath }) %><body id="top"><%- include('../partials/header') %>
+<main>
+  <section class="page-hero">
+    <img class="page-hero-bg" src="/images/service-chauffeur.webp" alt="" aria-hidden="true">
+    <div class="container">
+      <h1>Our Services</h1>
+      <div class="page-breadcrumb"><a href="/">Home</a> &nbsp;·&nbsp; Our Services</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container quote-split">
+      <div data-reveal="left">
+        <h3>DTW Airport Cabs</h3>
+        <p>We serve travelers moving between Detroit Metro Airport and destinations across Michigan. From individual executive transfers to coordinated group travel, our team plans every pickup with care.</p>
+      </div>
+      <div class="editorial-quote" data-reveal="right">
+        <span class="editorial-quote-mark" aria-hidden="true">“</span>
+        <div>
+          <blockquote>We work with your flight schedule, pickup details, and vehicle preference so you can step out of the terminal into a clean, comfortable ride without guesswork.</blockquote>
+          <cite>DTW Airport Cabs · 24/7 Dispatch</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-muted">
+    <div class="container">
+      <div class="service-detail-grid">
+        <% services.forEach((service, index) => { %>
+          <article class="service-detail" data-reveal style="--reveal-delay:<%= (index % 3) * 70 %>ms">
+            <span class="service-icon" aria-hidden="true"><%= service.icon %></span>
+            <span class="service-number">0<%= index + 1 %></span>
+            <h2><%= service.title %></h2>
+            <p><%= service.text %></p>
+            <a class="button button-outline button-small" href="/#booking">Request Service</a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <%- include('../partials/cta') %>
+</main><%- include('../partials/footer') %><%- include('../partials/schema') %></body></html>

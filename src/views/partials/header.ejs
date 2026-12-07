@@ -1,0 +1,27 @@
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-meta">
+      <span class="topbar-item"><span class="ico" aria-hidden="true">⌖</span>Detroit Metro Airport (DTW), MI</span>
+      <span class="topbar-item"><span class="ico" aria-hidden="true">☎</span><a href="tel:+18669669192">1-866-966-9192</a></span>
+      <span class="topbar-item"><span class="ico" aria-hidden="true">◷</span>Open 24/7</span>
+    </div>
+    <a class="topbar-link" href="/#booking">Get a Quote <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand brand-mobile" href="/"><img class="brand-logo" src="/images/dtw-airport-cabs-logo.webp" alt="DTW Airport Cabs home"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <% const navItems = [['Home','/'],['About','/detroit-airport-car-service/'],['Services','/airport-car-service-detroit/'],['Rates','/detroit-airport-taxi-rates/'],['Our Fleet','/detroit-airport-luxury-cars/'],['Reviews','/detroit-airport-car-service-reviews/'],['Contact','/detroit-airport-car-service-contact/']]; %>
+      <div class="nav-group nav-group-left">
+        <% navItems.slice(0, 4).forEach(([label, href]) => { %><a href="<%= href %>" <%= currentPath === href ? 'aria-current="page"' : '' %>><%= label %></a><% }); %>
+      </div>
+      <a class="brand brand-desktop" href="/"><img class="brand-logo" src="/images/dtw-airport-cabs-logo.webp" alt="DTW Airport Cabs home"></a>
+      <div class="nav-group nav-group-right">
+        <% navItems.slice(4).forEach(([label, href]) => { %><a href="<%= href %>" <%= currentPath === href ? 'aria-current="page"' : '' %>><%= label %></a><% }); %>
+      </div>
+    </nav>
+  </div>
+</header>

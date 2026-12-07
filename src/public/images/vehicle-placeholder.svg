@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+  <title id="title">Vehicle illustration</title>
+  <desc id="desc">Original illustration of a comfortable passenger vehicle.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e7f2ef"/>
+      <stop offset="1" stop-color="#c5dbd6"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#294d59"/>
+      <stop offset="1" stop-color="#122b36"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="420" rx="26" fill="url(#background)"/>
+  <circle cx="610" cy="85" r="44" fill="#ffffff" opacity=".58"/>
+  <path d="M75 310h610" stroke="#99b8b2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M151 273c14-44 34-71 66-84l77-31c20-9 42-13 64-13h111c28 0 48 10 69 29l61 57 53 18c15 5 25 18 25 34v26H132v-17c0-9 8-17 19-19z" fill="url(#body)"/>
+  <path d="m295 173-66 26c-19 8-34 25-43 50h153v-76zM359 173v76h191l-50-47c-14-13-28-19-48-19z" fill="#b9d1ce"/>
+  <path d="M164 254h488" stroke="#8ba9a6" stroke-width="4"/>
+  <circle cx="237" cy="309" r="39" fill="#172c34"/>
+  <circle cx="237" cy="309" r="20" fill="#dbe8e4"/>
+  <circle cx="237" cy="309" r="8" fill="#6b898a"/>
+  <circle cx="566" cy="309" r="39" fill="#172c34"/>
+  <circle cx="566" cy="309" r="20" fill="#dbe8e4"/>
+  <circle cx="566" cy="309" r="8" fill="#6b898a"/>
+  <path d="M151 261h25v18h-25zm503 0h24v18h-24z" fill="#f3c976"/>
+  <path d="M129 344h514" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".64"/>
+</svg>

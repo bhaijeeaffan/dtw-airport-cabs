@@ -1,0 +1,69 @@
+<%- include('../partials/head', { page, currentPath }) %><body id="top"><%- include('../partials/header') %>
+<main>
+  <section class="contact-hero-map">
+    <iframe title="Detroit Metro Airport map" loading="lazy" src="https://www.google.com/maps?q=Detroit%20Metropolitan%20Wayne%20County%20Airport&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="contact-map-card">
+      <div>
+        <h1>DTW Airport Cabs</h1>
+        <p>Detroit Metropolitan Wayne County Airport<br>Romulus, MI 48242 · Open 24/7</p>
+      </div>
+      <a class="button button-outline-light button-small" href="/#booking">Plan Route</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom:36px">
+    <div class="container">
+      <div class="features-centered-head" style="margin-bottom:24px">
+        <p class="eyebrow">Dispatch &amp; Terminals</p>
+        <h2>Service Hubs</h2>
+      </div>
+      <div class="branches-grid">
+        <div class="branch-card">
+          <div class="branch-map-box">
+            <iframe title="McNamara Terminal map" loading="lazy" src="https://www.google.com/maps?q=McNamara%20Terminal%20DTW&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a class="branch-map-btn" href="https://www.google.com/maps?q=McNamara+Terminal+DTW" target="_blank" rel="noopener">⌕ Enlarge Map</a>
+          </div>
+          <div class="branch-info">
+            <h3>McNamara Terminal</h3>
+            <p>Detroit Metro Airport<br>Romulus, MI 48242<br>Phone: <a href="tel:+18669669192">1-866-966-9192</a><br>Local: <a href="tel:+13134005807">313-400-5807</a></p>
+          </div>
+        </div>
+        <div class="branch-card">
+          <div class="branch-map-box">
+            <iframe title="Evans Terminal map" loading="lazy" src="https://www.google.com/maps?q=Evans%20Terminal%20DTW&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a class="branch-map-btn" href="https://www.google.com/maps?q=Evans+Terminal+DTW" target="_blank" rel="noopener">⌕ Enlarge Map</a>
+          </div>
+          <div class="branch-info">
+            <h3>Evans Terminal</h3>
+            <p>Detroit Metro Airport<br>Romulus, MI 48242<br>Hours: 24/7 Dispatch<br><% if (process.env.PUBLIC_CONTACT_EMAIL) { %>Email: <a href="mailto:<%= process.env.PUBLIC_CONTACT_EMAIL %>"><%= process.env.PUBLIC_CONTACT_EMAIL %></a><% } %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="features-centered-head" style="margin-bottom:28px">
+        <p style="margin:0">Private chauffeur, airport transfer, or custom itinerary?<br>Please fill out the form below with questions or comments.</p>
+      </div>
+      <form class="contact-grid-form" method="post" action="/contact">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% if (typeof errors !== 'undefined' && errors.length) { %><div class="form-error" role="alert" style="margin-bottom:14px">Please review the form fields and try again.</div><% } %>
+        <div class="grid-form-table">
+          <div class="grid-form-left">
+            <div class="grid-form-cell"><label>Your Name *<input name="name" autocomplete="name" required minlength="2" maxlength="100" value="<%= typeof form !== 'undefined' ? form.name || '' : '' %>"></label></div>
+            <div class="grid-form-cell"><label>E-mail Address *<input name="email" type="email" autocomplete="email" required value="<%= typeof form !== 'undefined' ? form.email || '' : '' %>"></label></div>
+            <div class="grid-form-cell"><label>Phone Number (Optional)<input name="phone" type="tel" autocomplete="tel" value="<%= typeof form !== 'undefined' ? form.phone || '' : '' %>"></label></div>
+          </div>
+          <div class="grid-form-cell" style="border-bottom:0">
+            <label>Message *<textarea name="message" rows="7" required minlength="10" maxlength="3000"><%= typeof form !== 'undefined' ? form.message || '' : '' %></textarea></label>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:26px">
+          <button class="button" type="submit">Send Form</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main><%- include('../partials/footer') %><%- include('../partials/schema') %></body></html>

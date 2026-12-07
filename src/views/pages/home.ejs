@@ -1,0 +1,249 @@
+<%- include('../partials/head', { page, currentPath }) %>
+<body id="top">
+<%- include('../partials/header') %>
+<main>
+  <section class="hero hero-home">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img src="/images/hero-detroit-cars-1-1600.webp" srcset="/images/hero-detroit-cars-1-720.webp 720w, /images/hero-detroit-cars-1-1600.webp 1600w" sizes="100vw" alt="" class="is-active" data-hero-visual fetchpriority="high">
+      <img src="/images/hero-detroit-cars-2-1600.webp" srcset="/images/hero-detroit-cars-2-720.webp 720w, /images/hero-detroit-cars-2-1600.webp 1600w" sizes="100vw" alt="" data-hero-visual loading="lazy">
+      <img src="/images/hero-detroit-cars-3-1600.webp" srcset="/images/hero-detroit-cars-3-720.webp 720w, /images/hero-detroit-cars-3-1600.webp 1600w" sizes="100vw" alt="" data-hero-visual loading="lazy">
+    </div>
+    <div class="container hero-content">
+      <!-- <p class="hero-intro">Experience unparalleled luxury and sophistication with  DTW Airport Cabs. Our bespoke services ensure your journey is nothing short of extraordinary.</p> -->
+      <div class="hero-slide is-active" data-hero-slide>
+        <h1>Arrive relaxed.<br><em>Travel with confidence.</em></h1>
+        <p>Airport rides and private transportation, arranged around your schedule.</p>
+        <div class="hero-actions"><a class="button" href="#booking">Book a Ride <span aria-hidden="true">›</span></a></div>
+          <!-- <a class="button button-outline-light" href="tel:+18669669192">Call 1-866-966-9192</a></div> -->
+        <div class="hero-note"><span class="status-dot"></span> Booking support available 24 hours a day</div>
+      </div>
+      <div class="hero-slide" data-hero-slide>
+        <h1>Airport pickup,<br><em>thoughtfully planned.</em></h1>
+        <p>Share your arrival details and arrange a comfortable ride to your destination.</p>
+        <div class="hero-actions"><a class="button" href="#booking">Plan an Airport Ride <span aria-hidden="true">›</span></a><a class="button button-outline-light" href="/airport-car-service-detroit/">Explore Services</a></div>
+        <div class="hero-note"><span class="status-dot"></span> From Detroit Metro to the next stop</div>
+      </div>
+      <div class="hero-slide" data-hero-slide>
+        <h1>Make room for<br><em>the whole journey.</em></h1>
+        <p>Choose private sedan travel or a spacious SUV for family and group trips.</p>
+        <div class="hero-actions"><a class="button" href="/detroit-airport-luxury-cars/">Browse the Fleet <span aria-hidden="true">›</span></a><a class="button button-outline-light" href="#booking">Start a Booking</a></div>
+        <div class="hero-note"><span class="status-dot"></span> A ride for business, events, and everyday travel</div>
+      </div>
+    </div>
+    <div class="hero-pagination" aria-label="Hero slides">
+      <button class="is-current" type="button" aria-label="Show slide 1" aria-current="true" data-slide-target="0"></button>
+      <button type="button" aria-label="Show slide 2" aria-current="false" data-slide-target="1"></button>
+      <button type="button" aria-label="Show slide 3" aria-current="false" data-slide-target="2"></button>
+      <button class="hero-pause" type="button" aria-label="Pause automatic slides" data-hero-pause>Ⅱ</button>
+    </div>
+  </section>
+
+  <section class="section home-intro-section">
+    <div class="container home-intro-copy" data-reveal>
+      <p class="eyebrow">Trusted Local Transportation</p>
+      <h2>Trusted Detroit Airport Cab &amp; Transportation Service</h2>
+      <p>At <strong>DTW Airport Cabs</strong>, we make airport travel simple and stress-free. Whether you are heading to Detroit Metro Airport (DTW) or arriving after a long flight, our team is here to provide a smooth and reliable ride.</p>
+      <p>We offer professional <strong>DTW airport cab service</strong> for individuals, families, and business travelers. With 24/7 availability, experienced drivers, and well-maintained vehicles, we focus on delivering a comfortable and dependable transportation experience every time.</p>
+    </div>
+  </section>
+
+  <%- include('../partials/booking-form', { stripePublishableKey }) %>
+
+  <!-- Key Features 4-Col Centered (AutoRide style) -->
+  <!-- <section class="section">
+    <div class="container">
+      <div class="features-centered-head" data-reveal>
+        <p class="eyebrow">Key Features</p>
+        <h2>Make Your Trip Your Way With Us</h2>
+      </div>
+      <div class="features-4col">
+        <article class="feature-icon-item" data-reveal style="--reveal-delay:0ms">
+          <span class="feature-line-icon" aria-hidden="true">✦</span>
+          <h3>Safety First</h3>
+          <p>Experienced drivers and clean, well-maintained vehicles for every Detroit trip.</p>
+        </article>
+        <article class="feature-icon-item" data-reveal style="--reveal-delay:70ms">
+          <span class="feature-line-icon" aria-hidden="true">↗</span>
+          <h3>Reasonable Rates</h3>
+          <p>Clear trip quotes and transparent pricing tailored to your route and vehicle.</p>
+        </article>
+        <article class="feature-icon-item" data-reveal style="--reveal-delay:140ms">
+          <span class="feature-line-icon" aria-hidden="true">▣</span>
+          <h3>Executive Fleet</h3>
+          <p>Private sedans and spacious full-size SUVs for solo travelers and groups.</p>
+        </article>
+        <article class="feature-icon-item" data-reveal style="--reveal-delay:210ms">
+          <span class="feature-line-icon" aria-hidden="true">⌖</span>
+          <h3>Metro Detroit Service</h3>
+          <p>Direct pickups at DTW terminals and destinations across Michigan.</p>
+        </article>
+      </div>
+      <div class="features-cta-wrap" data-reveal>
+        <a class="button button-outline" href="/detroit-airport-car-service/">About Company</a>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Commitment to dependable, comfortable transportation -->
+  <section class="section section-muted commitment-section">
+    <div class="container">
+      <div class="commitment-grid">
+        <div class="commitment-copy" data-reveal="left">
+          <p class="eyebrow">Commitment to Work</p>
+          <h2>Reliable and Safe Transportation Services</h2>
+          <p class="commitment-intro">From airport pickups to trips across Metro Detroit, we make it easier to choose a ride that fits your schedule, group, and luggage.</p>
+          <ul class="commitment-points">
+            <li><span aria-hidden="true">✓</span><div><strong>Professional chauffeurs</strong><small>Thoughtful service from pickup to drop-off.</small></div></li>
+            <li><span aria-hidden="true">◷</span><div><strong>Pickup planning</strong><small>Trips coordinated around your flight or schedule.</small></div></li>
+            <li><span aria-hidden="true">↗</span><div><strong>Comfortable vehicle choices</strong><small>Options for solo travelers, families, and groups.</small></div></li>
+          </ul>
+          <div class="commitment-bottom">
+            <div class="commitment-metrics">
+              <div><strong><span data-count="<%= stats[0].value %>">0</span><%= stats[0].suffix %></strong><span>Years of experience</span></div>
+              <div><strong><span data-count="<%= stats[1].value %>">0</span><%= stats[1].suffix %></strong><span>Booking availability</span></div>
+            </div>
+            <a class="button" href="/detroit-airport-luxury-cars/">Explore Our Fleet</a>
+          </div>
+        </div>
+        <div class="commitment-visual" data-reveal="right">
+          <img class="commitment-main-image" src="<%= fleet[0].image %>" alt="Black Cadillac Escalade photographed from the front" loading="lazy">
+          <div class="commitment-image-caption"><span class="commitment-caption-icon" aria-hidden="true"></span><div><strong>Travel with confidence</strong><span>Service shaped around your journey</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Promo Banner -->
+  <%- include('../partials/cta') %>
+
+  <!-- Browse Our Fleet (AutoRide overlay card style) -->
+  <section class="section">
+    <div class="container">
+      <div class="features-centered-head" data-reveal>
+        <p class="eyebrow">Our Fleet</p>
+        <h2>Browse Our Vehicles</h2>
+      </div>
+      <% const categoryOrder = { 'Sedan': 0, 'Luxury SUV': 1, 'Sprinter Van': 2, 'Shuttle Bus': 3, 'Motor Coach': 4, 'Stretch Limo': 5 }; %>
+      <% const featuredVehicles = [...homeFleet].sort((a, b) => (categoryOrder[a.category] ?? 99) - (categoryOrder[b.category] ?? 99) || a.name.localeCompare(b.name)); %>
+      <div class="home-fleet-carousel" data-fleet-carousel>
+        <div class="vehicle-grid vehicle-grid-3" id="home-featured-vehicles" data-fleet-track role="region" aria-label="Featured vehicles">
+          <% featuredVehicles.forEach((vehicle, index) => { %>
+            <article class="vehicle-card home-vehicle-card" data-reveal style="--reveal-delay:<%= (index % 3) * 70 %>ms">
+              <a class="vehicle-image <%= vehicle.studio ? 'is-studio' : '' %>" href="/detroit-airport-luxury-cars/<%= vehicle.slug %>/">
+                <img src="<%= vehicle.image %>" srcset="<%= vehicle.srcset || '' %>" sizes="(max-width: 760px) 100vw, 33vw" alt="<%= vehicle.alt || vehicle.name %>" loading="lazy">
+              </a>
+              <div class="home-vehicle-info"><span class="vehicle-tag"><%= vehicle.category %></span><h3><%= vehicle.name %></h3></div>
+              <div class="vehicle-card-footer">
+                <div class="vehicle-capacity"><span>♙ <%= vehicle.passengers %></span><span>▱ <%= vehicle.bags %></span></div>
+                <a class="text-link" href="/detroit-airport-luxury-cars/<%= vehicle.slug %>/">Details ›</a>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+        <div class="fleet-carousel-controls" role="group" aria-label="Featured vehicle carousel controls">
+          <button class="fleet-carousel-button" type="button" data-fleet-prev aria-label="Previous vehicle" aria-controls="home-featured-vehicles" disabled><span aria-hidden="true">‹</span></button>
+          <span class="fleet-carousel-status" aria-live="polite" aria-atomic="true"><span data-fleet-current>1</span> / <%= featuredVehicles.length %></span>
+          <button class="fleet-carousel-button" type="button" data-fleet-next aria-label="Next vehicle" aria-controls="home-featured-vehicles"><span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <div class="features-cta-wrap" data-reveal>
+        <a class="button button-outline" href="/detroit-airport-luxury-cars/">View All <%= fleet.length %> Vehicles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="section service-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><p class="eyebrow">Ways to Ride</p><h2>One Team for Different Journeys</h2></div>
+        <a class="text-link" href="/airport-car-service-detroit/">Explore all services →</a>
+      </div>
+      <div class="service-grid" role="region" aria-label="Our services" tabindex="0">
+        <% services.forEach((service, index) => { %>
+          <article class="service-card" data-reveal style="--reveal-delay:<%= (index % 3) * 70 %>ms">
+            <img class="service-card-image" src="<%= service.image %>" srcset="<%= service.srcset %>" sizes="(max-width: 760px) 100vw, 33vw" alt="" aria-hidden="true" loading="lazy">
+            <div class="service-card-content">
+              <h3><%= service.title %></h3>
+              <p><%= service.text %></p>
+              <a href="#booking" aria-label="Book <%= service.title %>">Book Now ↗</a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><p class="eyebrow">A Closer Look</p><h2>Made for the Miles Ahead</h2></div>
+        <p class="heading-aside">A glimpse of our Detroit fleet, chauffeur hospitality, and cabin comfort.</p>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <% galleryImages.forEach(({ image, srcset, alt }, index) => { %>
+        <button class="gallery-tile gallery-tile-<%= index < 3 ? 'top' : 'bottom' %>" data-lightbox="<%= image %>" aria-label="Open photo: <%= alt %>" type="button" data-reveal="scale" style="--reveal-delay:<%= (index % 4) * 65 %>ms">
+          <img src="<%= image %>" srcset="<%= srcset %>" sizes="<%= index < 3 ? '(max-width: 480px) 50vw, 33.333vw' : '(max-width: 480px) 50vw, 25vw' %>" alt="<%= alt %>" loading="lazy">
+        </button>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Testimonials & FAQ -->
+  <section class="section section-muted">
+    <div class="container review-wrap">
+      <div data-reveal="left">
+        <p class="eyebrow">Kind Words</p>
+        <h2>Better Trips Start With Listening</h2>
+        <p>Customer feedback helps us keep improving the ride experience.</p>
+        <a class="text-link" href="/detroit-airport-car-service-reviews/">All testimonials →</a>
+      </div>
+      <div class="review-carousel" data-review-carousel data-reveal="right">
+        <% if (reviews.length) { %>
+          <% reviews.slice(0, 5).forEach((review, index) => { %>
+            <article class="review-empty review-slide <%= index === 0 ? 'is-active' : '' %>" data-review-slide>
+              <div class="review-stars" aria-label="<%= review.rating %> out of 5 stars"><%= '★'.repeat(review.rating) %></div>
+              <span aria-hidden="true">“</span>
+              <p><%= review.quote %></p>
+              <strong><%= review.author %></strong>
+            </article>
+          <% }) %>
+          <div class="carousel-controls">
+            <button type="button" data-review-prev aria-label="Previous review">←</button>
+            <button type="button" data-review-next aria-label="Next review">→</button>
+          </div>
+        <% } else { %>
+          <div class="review-empty">
+            <span aria-hidden="true">“</span>
+            <p>We welcome your feedback. Contact us after your ride to share your experience.</p>
+            <a class="text-link" href="/detroit-airport-car-service-contact/">Share feedback →</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-grid">
+      <div data-reveal="left">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions Before You Go?</h2>
+        <p>Need help with a particular route or schedule? Our booking team is happy to help.</p>
+        <a class="text-link" href="/detroit-airport-car-service-contact/">Get in touch →</a>
+      </div>
+      <div class="accordion" data-reveal="right">
+        <% faqs.slice(0, 5).forEach((faq, index) => { %>
+          <details <%= index === 0 ? 'open' : '' %>>
+            <summary><%= faq.question %><span aria-hidden="true">+</span></summary>
+            <p><%= faq.answer %></p>
+          </details>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+<%- include('../partials/schema') %>
+</body></html>

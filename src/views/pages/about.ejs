@@ -1,0 +1,49 @@
+<%- include('../partials/head', { page, currentPath }) %><body><%- include('../partials/header') %>
+<main>
+  <section class="page-hero">
+    <img class="page-hero-bg" src="/images/detroit-skyline.webp" alt="" aria-hidden="true">
+    <div class="container">
+      <p class="eyebrow eyebrow-light">Our company</p>
+      <h1><%= page.heading %></h1>
+      <p><%= page.intro %></p>
+      <a class="button button-light" href="/#booking">Plan a ride <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-column">
+      <div data-reveal="left">
+        <p class="eyebrow">A local transportation partner</p>
+        <h2>Make the journey part of a better travel day.</h2>
+        <p>DTW Airport Cabs serves people moving through Detroit, whether they are catching a flight, arriving home, meeting a client, or celebrating a special day. We focus on clear arrangements and respectful, dependable service.</p>
+        <p>Our team works with your pickup details, destination, and vehicle preference to help make the trip feel straightforward. Let us know what matters for your journey when you book.</p>
+      </div>
+      <div class="feature-photo" data-reveal="right">
+        <img src="/images/service-chauffeur.webp" srcset="/images/service-chauffeur-720.webp 720w, /images/service-chauffeur.webp 1400w" sizes="(max-width: 760px) 100vw, 48vw" alt="Chauffeur opening the door of a black luxury sedan at the terminal" loading="lazy">
+      </div>
+    </div>
+  </section>
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">What guides us</p><h2>Service built around your needs.</h2></div></div>
+      <div class="values-grid">
+        <article data-reveal style="--reveal-delay:0ms"><span>01</span><h3>Our vision</h3><p>Earn the confidence of Detroit travelers through consistent care, thoughtful planning, and a comfortable ride.</p></article>
+        <article data-reveal style="--reveal-delay:80ms"><span>02</span><h3>Our mission</h3><p>Make airport and private transportation easier to arrange, with clear communication from reservation to drop-off.</p></article>
+        <article data-reveal style="--reveal-delay:160ms"><span>03</span><h3>Our values</h3><p>Reliability, respect, safety, and customer comfort guide how we look after every booking.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container two-column">
+      <div data-reveal="left">
+        <p class="eyebrow">Where we go</p>
+        <h2>Detroit and neighboring communities.</h2>
+        <p>Our service area includes Detroit and locations across Metro Detroit, with longer-distance rides available by arrangement. Share your addresses and schedule so we can confirm availability and pricing.</p>
+        <div class="location-pills"><span>Detroit</span><span>Dearborn</span><span>Southfield</span><span>Farmington Hills</span><span>Livonia</span><span>Ann Arbor</span><span>Novi</span><span>Royal Oak</span><span>More by request</span></div>
+      </div>
+      <div class="feature-photo" data-reveal="right">
+        <img src="/images/detroit-skyline.webp" srcset="/images/detroit-skyline-720.webp 720w, /images/detroit-skyline.webp 1400w" sizes="(max-width: 760px) 100vw, 48vw" alt="Detroit downtown skyline along the riverfront at twilight" loading="lazy">
+      </div>
+    </div>
+  </section>
+  <%- include('../partials/cta') %>
+</main><%- include('../partials/footer') %><%- include('../partials/schema') %></body></html>

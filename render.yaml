@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dtw-airport-cabs-preview
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PREVIEW_MODE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true

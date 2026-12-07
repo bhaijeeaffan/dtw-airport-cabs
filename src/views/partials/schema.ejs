@@ -1,0 +1,32 @@
+<% const safeJsonLd = value => JSON.stringify(value).replace(/[<>&]/g, character => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`); %>
+<script type="application/ld+json"><%- safeJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'TaxiService',
+  name: 'DTW Airport Cabs',
+  url: process.env.BASE_URL || 'https://dtwairportcabs.com',
+  telephone: '+1-866-966-9192',
+  areaServed: ['Detroit', 'Wayne County', 'Metro Detroit'],
+  openingHours: 'Mo-Su 00:00-23:59',
+  priceRange: '$$'
+}) %></script>
+<% if (typeof faqs !== 'undefined' && faqs.length && (typeof pageKey === 'undefined' || pageKey === 'home')) { %>
+<script type="application/ld+json"><%- safeJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+  }))
+}) %></script>
+<% } %>
+<% if (typeof reviews !== 'undefined' && reviews.length) { %>
+<script type="application/ld+json"><%- safeJsonLd(reviews.map(review => ({
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  reviewBody: review.quote,
+  reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5 },
+  author: { '@type': 'Person', name: review.author },
+  itemReviewed: { '@type': 'TaxiService', name: 'DTW Airport Cabs' }
+}))) %></script>
+<% } %>
